@@ -3,17 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
-  />
+    <link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
     <link rel="stylesheet" href="./src/output.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
     <link rel="shortcut icon" href="./src/image/logolink.png" type="image/x-icon">
     <title>M-Gaming</title>
+    <style></style>
 </head>
 <body>
-    <header class="w-full h-[150px]">
+    <header class="w-full h-[150px] ">
         <!-- top -->
         <div class="w-full h-[30%] flex items-center justify-center bg-red-500">
             <h1 class="text-sm font-bold text-white">ENJOY FAST & FREE SHIPPING STOREWIDE!</h1>
@@ -22,8 +20,13 @@
         
         <div class="w-full h-[70%] gap-5 bg-black flex justify-between lg:justify-center items-center">
             <div class="flex lg:hidden gap-5 px-5">
-                <i class="bi bi-list text-white font-bold text-2xl"></i>
-                <i class="bi bi-search text-2xl text-white"></i>
+                <div onclick="Openlist()">
+                    <i class="bi bi-list text-white font-bold text-2xl"></i>
+                </div>
+                <div onclick="toggleSearch()">
+                    <i class="bi bi-search text-2xl text-white"></i>
+                </div>
+                
             </div>
             <div class="h-full flex justify-center items-center"><a href="#">
                 <img src="./src/image/logo.svg" width="200px" alt=""></a>
@@ -35,73 +38,229 @@
                 <li><a href="#" class="hover:text-red-500 transition-all duration-400 ease-in-out">Blog</a></li>
             </ul>
             <!-- inp -->
-            <div class=" h-full w-[30%] hidden lg:flex justify-center items-center  relative">
-                <input type="text" name="" id="" placeholder="Search.." class="bg-white w-full py-5 px-3 rounded-sm">
-                <i class="bi bi-search text-2xl absolute top-10 right-3"></i>
+            <div class=" h-full w-[30%] hidden lg:flex justify-center items-center  relative ">
+                <div class="h-[50%] w-full" onclick="toggleSearch()">
+                    <div class="bg-white w-full h-full flex items-center rounded-sm px-5"><h1 class="text-gray-500">Search...</h1></div>
+                    <i class="bi bi-search text-2xl absolute top-9 right-3"></i>
+                </div>
             </div>
             <ul class="h-full flex justify-center items-center text-white gap-5 font-bold text-2xl sm:px-5"   >
                 <li><a href="#" class="hidden lg:flex hover:text-red-500 transition-all duration-400 ease-in-out">English</a></li>
                 <li><a href="#" class="hover:text-red-500 transition-all duration-400 ease-in-out text-3xl"><i class="bi bi-person "></i></a></li>
                 <li class="relative lg:hidden">
-                    <a href="#" class="hover:text-red-500 transition-all duration-400 ease-in-out"><i class="bi bi-cart2"></i></a>
+                    <a href="#" class="hover:text-red-500 transition-all duration-400 ease-in-out" onclick="Opencard()"><i class="bi bi-cart2"></i></a>
                     <div class="w-5 h-5 bg-red-500 text-lg font-serif flex justify-center items-center rounded-xl absolute -top-1 -right-2">
                         0
                     </div>
                 </li>
                 <li><a href="#" class="lg:flex hidden hover:text-red-500 transition-all duration-400 ease-in-out" ><i class="bi bi-heart"></i></a></li>
                 <li class="relative hidden lg:flex">
-                    <a href="#" class="hover:text-red-500 transition-all duration-400 ease-in-out"><i class="bi bi-cart2"></i></a>
-                    <div class="w-5 h-5 bg-red-500 text-lg font-serif flex justify-center items-center rounded-xl absolute -top-1 -right-2">
+                    <a href="#" class="hover:text-red-500 transition-all duration-400 ease-in-out" onclick="Opencard()"><i class="bi bi-cart2"></i></a>
+                    <div class="w-5 h-5 bg-red-500 text-sm flex justify-center items-center rounded-xl absolute -top-1 -right-2">
                         0
                     </div>
                 </li>
             </ul>
         </div>
         
+        
+        
     </header>
+    
+    
     <!-- bottom -->
-        <ul class=" lg:flex hidden lg:h-[65px] w-full bg-white justify-center items-center gap-5 font-bold text-lg">
-            <li><a href="#" class="hover:text-red-500 transition-all duration-400 ease-in-out">HEADSTE</a></li>
-            <li><a href="#" class="hover:text-red-500 transition-all duration-400 ease-in-out">KEYBOARDS</a></li>
-            <li><a href="#" class="hover:text-red-500 transition-all duration-400 ease-in-out">MOUSE</a></li>
-            <li><a href="#" class="hover:text-red-500 transition-all duration-400 ease-in-out">GAMING CONTROLLERS</a></li>
-            <li><a href="#" class="hover:text-red-500 transition-all duration-400 ease-in-out">MONTIORS</a></li>
-            <li><a href="#" class="hover:text-red-500 transition-all duration-400 ease-in-out">MICROPHONES</a></li>
-            <li><a href="#" class="hover:text-red-500 transition-all duration-400 ease-in-out">POWER</a></li>
-            <li><a href="#" class="hover:text-red-500 transition-all duration-400 ease-in-out">ACCESSORIES</a></li>
-            <li><a href="#" class="hover:text-red-500 transition-all duration-400 ease-in-out">SALE</a></li>
-        </ul>
+    <ul class=" lg:flex hidden lg:h-[65px] w-full bg-white justify-center items-center gap-5 font-bold text-lg">
+        <li><a href="#" class="hover:text-red-500 transition-all duration-400 ease-in-out">HEADSTE</a></li>
+        <li><a href="#" class="hover:text-red-500 transition-all duration-400 ease-in-out">KEYBOARDS</a></li>
+        <li><a href="#" class="hover:text-red-500 transition-all duration-400 ease-in-out">MOUSE</a></li>
+        <li><a href="#" class="hover:text-red-500 transition-all duration-400 ease-in-out">GAMING CONTROLLERS</a></li>
+        <li><a href="#" class="hover:text-red-500 transition-all duration-400 ease-in-out">MONTIORS</a></li>
+        <li><a href="#" class="hover:text-red-500 transition-all duration-400 ease-in-out">MICROPHONES</a></li>
+        <li><a href="#" class="hover:text-red-500 transition-all duration-400 ease-in-out">POWER</a></li>
+        <li><a href="#" class="hover:text-red-500 transition-all duration-400 ease-in-out">ACCESSORIES</a></li>
+        <li><a href="#" class="hover:text-red-500 transition-all duration-400 ease-in-out">SALE</a></li>
+    </ul>
     <!-- benner -->
-    <div class="relative w-full h-[85vh] overflow-hidden">
+    <div class="relative w-full h-[85vh] lg:h-[78vh] overflow-hidden">
             <!-- Slides Wrapper -->
-        <div id="slider" class="flex flex-wrap w-full h-full slider">
+        <div id="slider" class="flex w-full h-full slider">
         <!-- Slide 1 -->
-            <div class="w-full h-full flex-shrink-0 bg-cover gap-10 bg-center flex-wrap py-10 flex justify-center items-center" style="background-image: url('./src/image/Mask_group_1.webp');">
-                <img class="animate__animated animate__fadeInUp" src="./src/image/35_1.webp" alt="">
-                <div class="flex flex-col justify-center ">
-                    <h1 class="animate__animated animate__fadeInDown text-white text-3xl font-bold">WIRELESS CONTROLLER</h1>
-                    <h1 class="text-white text-5xl font-bold animate__animated animate__fadeInRight">EVOLVE YOUR</h1>
-                    <h1 class="text-white text-5xl font-bold animate__animated animate__fadeInUp">EXPERIENCE</h1>
-                    <button class=" animate__animated animate__fadeInUp px-9 py-3 text-sm mt-5 hover:bg-red-500 hover:text-white font-bold rounded-lg bg-white ">Shop Now</button>
+            <div class="w-full h-full flex-shrink-0 bg-cover bg-center flex-wrap gap-20 py-10 flex justify-center items-center" style="background-image: url('./src/image/Mask_group_1.webp');">
+                <div class="px-10 lg:px-0">
+                    <img class="animate__animated animate__fadeInUp w-full " src="./src/image/35_1.webp" alt="">
+                </div>
+                <div class="flex flex-col justify-center  ">
+                    <h1 class="animate__animated animate__fadeInDown text-white lg:text-2xl text-lg font-bold">WIRELESS CONTROLLER</h1>
+                    <h1 class="text-white lg:text-7xl text-5xl font-bold animate__animated animate__fadeInRight">EVOLVE YOUR</h1>
+                    <h1 class="text-white lg:text-7xl text-5xl font-bold animate__animated animate__fadeInLeft">EXPERIENCE</h1>
+                    <button class="animate__animated animate__fadeInUp py-5 text-sm mt-5 transition-all duration-200 ease-in-out hover:bg-red-500 hover:text-white font-bold rounded-sm bg-white ">Shop Now</button>
                 </div>
             </div>
-        <!-- Slide 2 -->
-            <div class="w-full h-full flex-shrink-0 bg-cover gap-10 bg-center flex-wrap py-10 flex justify-center items-center" style="background-image: url('./src/image/Mask_group_1.webp');">
-                <img class="animate__animated animate__fadeInUp" src="./src/image/35_1.webp" alt="">
-                <div class="flex flex-col justify-center ">
-                    <h1 class="animate__animated animate__fadeInDown text-white text-3xl font-bold">WIRELESS CONTROLLER</h1>
-                    <h1 class="text-white text-5xl font-bold animate__animated animate__fadeInRight">EVOLVE YOUR</h1>
-                    <h1 class="text-white text-5xl font-bold animate__animated animate__fadeInUp">EXPERIENCE</h1>
-                    <button class=" animate__animated animate__fadeInUp px-9 py-3 text-sm mt-5 hover:bg-red-500 hover:text-white font-bold rounded-lg bg-white ">Shop Now</button>
+            <!-- Slide 2 -->
+            <!-- <div class="w-full h-full flex-shrink-0 bg-cover bg-center flex-wrap gap-5 lg:gap-20 py-10 flex justify-center items-center" style="background-image: url('./src/image/background-Keyboard.webp');">
+                <div class="px-10 lg:px-0">
+                    <img class="animate__animated animate__fadeInUp w-full " src="./src/image/Keyboard.webp" alt="">
+                </div>
+                <div class="flex flex-col justify-center  ">
+                    <h1 class="animate__animated animate__fadeInDown text-white lg:text-2xl text-lg font-bold">WIRELESS CONTROLLER</h1>
+                    <h1 class="text-white lg:text-7xl text-5xl font-bold animate__animated animate__fadeInRight">EVOLVE YOUR</h1>
+                    <h1 class="text-white lg:text-7xl text-5xl font-bold animate__animated animate__fadeInLeft">EXPERIENCE</h1>
+                    <button class="animate__animated animate__fadeInUp py-5 text-sm mt-5 transition-all duration-200 ease-in-out hover:bg-red-500 hover:text-white font-bold rounded-sm bg-white ">Shop Now</button>
+                </div>
+            </div> -->
+        </div>
+    </div>
+    <!-- card -->
+    <div class="w-full h-auto mt-5">
+        <h1 class="text-4xl font-bold px-30 py-10"><span class="text-red-500">TOP </span>CATEGORIES</h1>
+        
+        <div class="w-full h-auto flex flex-wrap justify-center  items-center gap-5 py-10 px-5 lg:px-20 " id="card">
+            <!-- add card -->     
+        </div>
+    </div>
+    <div class="w-full h-auto">
+        <div class="w-full gap-10 h-auto flex flex-wrap justify-center px-5 items-center">
+            <!-- item1 -->
+            <div class=" w-full lg:w-[40%] h-[280px] overflow-hidden group relative bg-amber-300 rounded-md">
+                <div class="w-full h-full">
+                    <img class=" w-full h-full transition-all object-cover duration-300 transform ease-in-out group-hover:scale-110 rounded-sm" src="./src/image/Mask_group_8.webp" alt="">
+                </div>
+                <div class="absolute top-10 text-white left-8">
+                    <h3 class="text-xl lg:text-2xl py-2 font-bold">THE ULTIMATE PLAY</h3>
+                    <h1 class="text-3xl lg:text-5xl font-bold">GEFORCE RTX <br/>3060Ti</h1>
+                    <h2 class="font-mono text-xl text-green-600">$599.99</h2>
                 </div>
             </div>
-                <!-- Slide 2 -->
-                <!-- <div class="w-full h-full flex-shrink-0 bg-cover bg-center" style="background-image: url('./src/image/background-Keyboard.webp');">
-                    <div class="h-full w-full flex items-center justify-center">
-                        <h1 class="text-white text-5xl font-bold">Slide 2</h1>
-                    </div>
-                </div> -->
+            <!-- item2 -->
+            <div class=" w-full lg:w-[40%] h-[280px] overflow-hidden group relative bg-amber-300 rounded-md">
+                <div class="w-full h-full">
+                    <img class=" w-full h-full transition-all object-cover duration-300 transform ease-in-out group-hover:scale-110 rounded-sm" src="./src/image/Mask_group_9.webp" alt="">
+                </div>
+                <div class="absolute top-10 text-white left-8">
+                    <h3 class="lg:text-2xl text-xl py-2 font-bold">THE ULTIMATE PLAY</h3>
+                    <h1 class="text-3xl lg:text-5xl font-bold">GEFORCE RTX <br/>3060Ti</h1>
+                    <h2 class="font-mono text-xl text-green-600">$599.99</h2>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <!-- ADD CARD -->
+    <div class="w-full h-auto px-5 py-10"> 
+        <div class="flex   gap-10 justify-center items-center w-full border-b-2 border-t-2  py-5">
+            <button class="text-xl px-8 py-5 rounded-lg text-white font-bold bg-red-500 hover:bg-slate-300 hover:text-red-500 transition-all duration-300 ease-in-out flex lg:hidden" id="btn" onclick="">Product</button>
+            <button class="text-xl px-8 py-5 rounded-lg text-white font-bold bg-red-500 hover:bg-slate-300 hover:text-red-500 transition-all duration-300 ease-in-out lg:flex hidden " id="btnc" onclick="cpu()">Computer</button>
+            <button class="text-xl px-8 py-5 rounded-lg text-white font-bold bg-red-500 hover:bg-slate-300 hover:text-red-500 transition-all duration-300 ease-in-out lg:flex hidden " id="btnm" onclick="memory()">Memory</button>
+            <button class="text-xl px-8 py-5 rounded-lg text-white font-bold bg-red-500 hover:bg-slate-300 hover:text-red-500 transition-all duration-300 ease-in-out lg:flex hidden " id="btnmo" onclick="monitor()">Monitor</button>
+            <button class="text-xl px-8 py-5 rounded-lg text-white font-bold bg-red-500 hover:bg-slate-300 hover:text-red-500 transition-all duration-300 ease-in-out lg:flex hidden " id="btng" onclick="grap()">Grap</button>
+            <!-- <button class="text-xl px-8 py-5 rounded-lg text-white font-bold bg-red-500 hover:bg-white hover:text-red-500 transition-all duration-300 ease-in-out ">Computer</button> -->
+        </div>
+        <div class="w-full gap-5 h-auto flex flex-wrap justify-center items-center mt-10" id="productcard">
+            <!-- Card -->
+            
+        </div>
+    </div>
+
+    <!-- footer -->
+    <div class="w-full mt-10  h-auto ">
+        <div class="w-full h-[600px] bg-red-400 flex flex-col justify-center items-center relative">
+            <div class="w-[80%] flex flex-wrap  justify-center lg:justify-between items-center px-10 h-[150px] lg:h-[120px] bg-red-900 absolute rounded-xl  lg:-top-10 -top-14">
+                <h1 class="lg:text-3xl text-xl font-bold text-white">Subcribe to our news</h1>
+                <div class="flex justify-center items-center flex-wrap h-full w-full lg:w-[50%] gap-1 lg:gap-5 lg:py-7 py-5 ">
+                    <input class="bg-white/90 rounded-xl w-[90%] px-5  focus:bg-white/60 focus:border-0" type="text" name="" id="" placeholder="Enter your email...">
+                    <button class="text-xl font-bold bg-red-500 px-5 rounded-xl text-white hover:bg-white hover:text-red-400">Subcribe</button>
+                </div>
+            </div>
+            <div class="flex-wrap w-full h-auto flex justify-between items-center">
+                <div class="w-full px-5 mt-5  lg:w-1/2 h-auto ">
+                    <img class="w-full h-[100px]" src="./src/image/logo.svg" alt="">
+                </div>
+                <div class="lg:w-1/2 w-full lg:text-5xl h-auto flex justify-center gap-10 items-center">
+                    <i class="bi bi-facebook px-2 py-2 bg-white rounded-xl" ></i>
+                    <i class="bi bi-messenger px-2 py-2 bg-white rounded-xl"></i> 
+                    <i class="bi bi-telegram px-2 py-2 bg-white rounded-xl"></i>
+                    <i class="bi bi-youtube px-2 py-2 bg-white rounded-xl"></i>
+                    <i class="bi bi-tiktok px-2 py-2 bg-white rounded-xl"></i>
+                </div>
+            </div>
+            <div class="w-[80%] mt-5 h-auto flex justify-center lg:justify-between items-center px-20">
+                <div class="flex flex-col text-red-500 bg-white/80 px-10 py-5 rounded-2xl">
+                    <h1 class="text-3xl font-bold ">RESOURCES</h1>
+                    <h2 class="text-2xl mt-5">Application</h2>
+                    <h2 class="text-2xl mt-5">Documentation</h2>
+                    <h2 class="text-2xl mt-5">Systema</h2>
+                    <h2 class="text-2xl mt-5">FAQ</h2>
+                </div>
+                <div class="hidden lg:flex flex-col text-red-500 bg-white/80 px-10 py-5 rounded-2xl">
+                    <h1 class="text-3xl font-bold ">RESOURCES</h1>
+                    <h2 class="text-2xl mt-5">Application</h2>
+                    <h2 class="text-2xl mt-5">Documentation</h2>
+                    <h2 class="text-2xl mt-5">Systema</h2>
+                    <h2 class="text-2xl mt-5">FAQ</h2>
+                </div>
+                <div class="hidden lg:flex flex-col text-red-500 bg-white/80 px-10 py-5 rounded-2xl">
+                    <h1 class="text-3xl font-bold ">RESOURCES</h1>
+                    <h2 class="text-2xl mt-5">Application</h2>
+                    <h2 class="text-2xl mt-5">Documentation</h2>
+                    <h2 class="text-2xl mt-5">Systema</h2>
+                    <h2 class="text-2xl mt-5">FAQ</h2>
+                </div>
+                <div class="hidden lg:flex flex-col text-red-500 bg-white/80 px-10 py-5 rounded-2xl">
+                    <h1 class="text-3xl font-bold ">RESOURCES</h1>
+                    <h2 class="text-2xl mt-5">Application</h2>
+                    <h2 class="text-2xl mt-5">Documentation</h2>
+                    <h2 class="text-2xl mt-5">Systema</h2>
+                    <h2 class="text-2xl mt-5">FAQ</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+    <!-- Open search -->
+    <div id="open_search" class="w-full lg:w-[600px] h-full  lg:h-screen fixed top-0 left-0 transition-all duration-500 ease-in-out bg-white -translate-x-full shadow-lg">
+        <div class="p-4 flex justify-between items-center border-b font-bold">
+            <h1>Search</h1>
+            <div onclick="cleanSearch()">
+                <i class="text-lg bi bi-box-arrow-right" ></i>
+            </div>
+            
+        </div>
+        <div class="p-4">
+            <input type="text" placeholder="Search..." class="w-full border rounded p-2">
+        </div>
+        
+    </div>
+    <!-- Open card -->
+    <div id="open_card" class="w-full lg:w-[600px] h-full  lg:h-screen fixed top-0 right-0 transition-all duration-500 ease-in-out bg-white translate-x-full shadow-lg">
+        <div class="flex justify-around flex-col border-b items-center px-5 py-5 ">
+            <div class="flex justify-between  w-full items-center ">
+                <div class="flex justify-around gap-3 items-center">
+                    <i class="bi bi-bag-fill"></i>
+                    <h1 class="text-lg font-bold">YOUR CARD</h1>
+                </div>
+                <div class="flex justify-around items-center" onclick="clean()">
+                    <i class="text-lg bi bi-box-arrow-right"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Open List -->
+    <div id="open_list" class="w-full lg:w-[600px] h-full  lg:h-screen fixed top-0 left-0 transition-all duration-500 ease-in-out bg-white -translate-x-full shadow-lg">
+        <div class="p-4 flex justify-between items-center border-b font-bold">
+            <h1>Search</h1>
+            <div onclick="cleanlist()">
+                <i class="text-lg bi bi-box-arrow-right" ></i>
+            </div>
+            
+        </div>
     </div>
 </body>
-<script src="./src/js/anime.js"></script>
+<script src="./src/service/Service.js"></script>
 </html>
